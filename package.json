@@ -1,6 +1,6 @@
 {
   "name": "octopus-replay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make every incident byte-for-byte reproducible. A determinism harness for governed event streams.",
   "license": "Apache-2.0",
   "author": "Ran Tao <ran@octopusos.ai>",
@@ -70,5 +70,8 @@
     "tsx": "^4.22.0",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.19.0"
+  },
+  "dependencies": {
+    "octopus-evidence": "^0.1.0"
   }
 }

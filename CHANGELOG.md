@@ -6,6 +6,24 @@ All notable changes to Replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project aims to follow
 semantic versioning once it reaches 1.0.
 
+## [0.2.0] — 2026-07-03
+
+### Changed
+
+- Canonical hashing (`stableStringify` / `canonicalHash` / `canonicalEqual` /
+  `cloneJson`) now comes from the shared **`octopus-evidence`** primitive instead
+  of a private copy, so the whole Octopus stack canonicalizes and hashes
+  identically. Replay's public API is unchanged (these are still exported from
+  `octopus-replay`). Replay now has **zero third-party dependencies** — its only
+  runtime dependency is the first-party `octopus-evidence` (itself zero-dep).
+
+### Fixed
+
+- Sparse-array holes now canonicalize as `null` (matching `JSON.stringify`)
+  instead of producing malformed JSON — inherited from the `octopus-evidence`
+  fix. Affects only degenerate sparse-array inputs; all normal transcript hashes
+  are unchanged.
+
 ## [0.1.0] — 2026-07-03
 
 First public release.

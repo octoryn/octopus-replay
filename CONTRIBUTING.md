@@ -29,8 +29,9 @@ npm run build          # emits dist/
 - **Type safety:** the project is `strict` (with `exactOptionalPropertyTypes`,
   `verbatimModuleSyntax`, `noUncheckedIndexedAccess`). No `any` escapes unless
   unavoidable and commented.
-- **Zero runtime dependencies:** the harness uses Node built-ins only
-  (`node:crypto` for hashing). Do not add a runtime dependency without a very
+- **Zero third-party dependencies:** the only runtime dependency is the
+  first-party `octopus-evidence` primitive (canonical hashing); otherwise the
+  harness uses Node built-ins only. Do not add a third-party dependency without a very
   strong reason.
 - **Boundaries are the point.** Replay is a determinism harness, not a log reader
   and not the handler's dependency. It must never patch globals, intercept the

@@ -54,13 +54,14 @@ Replay does not, and must never:
 - **Judge correctness.** Replay answers "is this output *reproducible*?", never
   "is this output *right*?". It is a regression oracle, not a spec checker.
 - **Depend on the systems it validates.** Zero dependency on Observe, Runtime,
-  Blackboard, or any package. The boundary is the `Handler` signature and the
+  Blackboard, or any package it validates (its only dependency is the shared
+  `octopus-evidence` primitive). The boundary is the `Handler` signature and the
   JSON event shape (see §7).
 
 ### 1.3 Independence
 
-Zero dependency on any other Octopus package — and **zero runtime dependencies at
-all**. The package builds, tests, and runs end-to-end with nothing else present;
+Zero third-party dependencies — its only runtime dependency is the first-party
+`octopus-evidence` primitive (the shared canonical hashing), itself zero-dependency. The package builds, tests, and runs end-to-end with nothing else present;
 hashing uses Node's built-in `node:crypto`. The boundary is the `Handler` /
 `ReplayContext` contract, not any runtime SDK.
 

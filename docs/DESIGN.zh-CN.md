@@ -46,12 +46,12 @@ Replay 绝不、也永远不会:
 - **为用户代码提供沙箱。** 处理器以完整权限运行(见 `SECURITY.md`)。
 - **判断正确性。** Replay 回答"这个输出*可复现*吗?",绝不回答"这个输出*对*吗?"。
   它是回归神谕 (regression oracle),而非规范检查器。
-- **依赖它所验证的系统。** 对 Observe、Runtime、Blackboard 或任何包零依赖。边界是
+- **依赖它所验证的系统。** 对 Observe、Runtime、Blackboard 或它所验证的任何包零依赖(唯一依赖是共享的 `octopus-evidence` 原语)。边界是
   `Handler` 签名与 JSON 事件形态(见 §7)。
 
 ### 1.3 独立性
 
-对任何其他 Octopus 包零依赖 —— 且**完全零运行时依赖**。本包在没有任何其他东西的情况下
+零第三方依赖 —— 唯一的运行时依赖是一方的 `octopus-evidence` 原语(共享的规范化哈希),其本身零依赖。本包在没有任何其他东西的情况下
 可端到端构建、测试与运行;哈希使用 Node 内置的 `node:crypto`。边界是 `Handler` /
 `ReplayContext` 契约,而非任何运行时 SDK。
 

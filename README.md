@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/octoryn/octopus-replay?sort=semver)](https://github.com/octoryn/octopus-replay/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
-[![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-success.svg)](package.json)
+[![Built on octopus-evidence](https://img.shields.io/badge/built%20on-octopus--evidence-7c9cff.svg)](https://github.com/octoryn/octopus-evidence)
 
 > Make every incident byte-for-byte reproducible. A **determinism harness** for
 > governed event streams — it freezes the clock, randomness, and external IO so a
@@ -45,8 +45,10 @@ incidents through a handler that wraps them — but it has **zero dependency** o
 any of them. The boundary is the `Handler` signature and the JSON event shape,
 not any package SDK. Replay is testing and proof infrastructure.
 
-It has **zero runtime dependencies** and no dependency on any other Octopus
-package. The repo is fully usable on its own.
+It has **zero third-party dependencies**: its only runtime dependency is the
+first-party [`octopus-evidence`](https://github.com/octoryn/octopus-evidence)
+primitive (itself zero-dependency), which provides the canonical hashing the
+whole stack shares. The repo is otherwise fully usable on its own.
 
 ## Install & build
 

@@ -29,8 +29,8 @@ npm run build          # 产出 dist/
 - **类型安全:** 项目开启 `strict`(含 `exactOptionalPropertyTypes`、
   `verbatimModuleSyntax`、`noUncheckedIndexedAccess`)。除非不可避免并加注释,
   不允许 `any` 逃逸。
-- **零运行时依赖:** 测试台只用 Node 内置能力(哈希用 `node:crypto`)。没有非常
-  充分的理由,不要新增运行时依赖。
+- **零第三方依赖:** 唯一的运行时依赖是一方的 `octopus-evidence` 原语(规范化哈希),
+  其余只用 Node 内置能力。没有非常充分的理由,不要新增第三方依赖。
 - **边界就是重点。** Replay 是确定性测试台,而非日志读取器,也不是处理器的依赖。
   它绝不替换全局对象、拦截网络、为用户代码提供沙箱,也绝不依赖 Observe / Runtime /
   Blackboard —— 边界是 `Handler` 签名与 JSON 事件形态。跨越这些边界的 PR,无论质量

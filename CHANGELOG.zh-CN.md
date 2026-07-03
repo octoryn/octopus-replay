@@ -5,6 +5,16 @@
 Replay 的所有重要变更都记录于此。格式遵循
 [Keep a Changelog](https://keepachangelog.com/),项目在到达 1.0 后将采用语义化版本。
 
+## [0.2.0] — 2026-07-03
+
+### 变更
+
+- 规范化哈希(`stableStringify` / `canonicalHash` / `canonicalEqual` / `cloneJson`)现在来自共享的 **`octopus-evidence`** 原语,而非私有副本,使整个 Octopus 栈以完全相同的方式规范化与哈希。Replay 的公开 API 不变(这些仍从 `octopus-replay` 导出)。Replay现为**零第三方依赖** —— 唯一运行时依赖是一方的 `octopus-evidence`(其本身零依赖)。
+
+### 修复
+
+- 稀疏数组的空洞现在规范化为 `null`(对齐 `JSON.stringify`),不再产出畸形 JSON —— 继承自 `octopus-evidence` 的修复。仅影响退化的稀疏数组输入;所有正常转录哈希不变。
+
 ## [0.1.0] — 2026-07-03
 
 首个公开发布。

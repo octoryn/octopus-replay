@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/octoryn/octopus-replay?sort=semver)](https://github.com/octoryn/octopus-replay/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
-[![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-success.svg)](package.json)
+[![Built on octopus-evidence](https://img.shields.io/badge/built%20on-octopus--evidence-7c9cff.svg)](https://github.com/octoryn/octopus-evidence)
 
 > 让每一次事故 (incident) 都逐字节可复现。一个面向受治理事件流的**确定性测试台
 > (determinism harness)** —— 它冻结时钟、随机性与外部 IO,使处理器 (handler)
@@ -41,7 +41,7 @@ Replay **不会**替换全局对象、拦截 `fetch`,也不会为你的代码提
 它们 —— 但它对这些核心**零依赖**。边界是 `Handler` 签名与 JSON 事件形态,而非任何
 包的 SDK。Replay 是测试与证明 (proof) 基础设施。
 
-它具有**零运行时依赖**,且不依赖任何其他 Octopus 包。本仓库可完全独立使用。
+它具有**零第三方依赖**:唯一的运行时依赖是一方的 [`octopus-evidence`](https://github.com/octoryn/octopus-evidence) 原语(其本身零依赖),它提供全栈共享的规范化哈希。除此之外本仓库可完全独立使用。
 
 ## 安装与构建 (Install & build)
 
